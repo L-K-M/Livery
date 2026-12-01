@@ -1,5 +1,8 @@
 # Livery
 
+> [!IMPORTANT]
+> LLM disclosure: This codebase was written with substantial help from large language models: AI coding agents working from the [`AGENTS.md`](AGENTS.md) brief in this repo.
+
 Panel theming shared by Zap, Jetty and Invoque: hex colours, contrast maths, glass and gradient backgrounds, retro corner decorations, the CRT overlay and the gradient angle dial.
 
 Livery is the single source for the pieces whose behaviour must be identical
@@ -159,4 +162,7 @@ animation, and Liquid Glass stays behind `#if compiler(>=6.2)` and
 - Stored colours accept `#RGB` and `#RGBA` shorthand and keep alpha when
   written back.
 
-Released into the public domain; see `LICENSE`.
+## License
+
+Livery's own code is released under the [Unlicense](LICENSE). The package has no
+dependencies and bundles no third-party code, so it ships no third-party notices.
