@@ -36,6 +36,12 @@ final class GradientAngleTests: XCTestCase {
         XCTAssertEqual(GradientAngle.adjusted(-5, by: 0), 355)
     }
 
+    func testSmallNegativeAngleCannotRoundUpTo360() {
+        XCTAssertEqual(GradientAngle.normalized(-1e-15), 0)
+        XCTAssertEqual(GradientAngle.adjusted(Double(5).nextDown, by: -5), 0)
+        XCTAssertEqual(GradientAngle.normalized(-Double(360).ulp), Double(360).nextDown)
+    }
+
     func testNormalisationWrapsNegativeAbove360() {
         XCTAssertEqual(GradientAngle.normalized(-365), 355)
         XCTAssertEqual(GradientAngle.normalized(725), 5)
@@ -82,6 +88,18 @@ final class GradientAngleTests: XCTestCase {
     }
 
     // MARK: Gradient endpoints
+
+    func testEndpointsMatchTheDialForExtremeAngles() {
+        for degrees in [Double.greatestFiniteMagnitude, -.greatestFiniteMagnitude,
+                        .infinity, -.infinity, .nan] {
+            let expected = GradientAngle.endpoints(degrees: GradientAngle.normalized(degrees))
+            let actual = GradientAngle.endpoints(degrees: degrees)
+            XCTAssertEqual(actual.start.x, expected.start.x)
+            XCTAssertEqual(actual.start.y, expected.start.y)
+            XCTAssertEqual(actual.end.x, expected.end.x)
+            XCTAssertEqual(actual.end.y, expected.end.y)
+        }
+    }
 
     func testEndpointsAtCardinalAngles() {
         let tolerance = 0.0001

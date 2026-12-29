@@ -14,7 +14,9 @@ public enum GradientAngle {
         guard degrees.isFinite else { return 0 }
         let wrapped = degrees.truncatingRemainder(dividingBy: 360)
         guard wrapped.isFinite else { return 0 }
-        return wrapped < 0 ? wrapped + 360 : wrapped
+        let result = wrapped < 0 ? wrapped + 360 : wrapped
+        // Adding 360 to a tiny negative remainder can round up to a full turn.
+        return result == 360 ? 0 : result
     }
 
     /// Returns `degrees + delta` wrapped into `0..<360`; the shared adjustment
@@ -38,7 +40,8 @@ public enum GradientAngle {
     /// corner the gradient leaves from.
     public static func endpoints(degrees: Double) -> (start: (x: Double, y: Double),
                                                        end: (x: Double, y: Double)) {
-        let radians = degrees * .pi / 180
+        // Match the dial and avoid overflowing before the division by 180.
+        let radians = normalized(degrees) * .pi / 180
         let sin = sin(radians)
         let cos = cos(radians)
         return (start: (x: 0.5 - sin / 2, y: 0.5 - cos / 2),

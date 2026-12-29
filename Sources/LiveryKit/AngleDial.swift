@@ -63,9 +63,7 @@ public struct AngleDial: View {
                     let dx = value.location.x - diameter / 2
                     let dy = value.location.y - diameter / 2
                     guard dx != 0 || dy != 0 else { return }
-                    var degrees = atan2(dx, dy) * 180 / .pi
-                    if degrees < 0 { degrees += 360 }
-                    angleDegrees = degrees
+                    angleDegrees = GradientAngle.normalized(atan2(dx, dy) * 180 / .pi)
                 }
         )
         .focusable()
