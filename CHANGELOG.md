@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Keep the gradient dial in sync with the background for very large imported
+  angles. A small adjustment just below zero can no longer produce 360°.
+
 ## 0.2.0
 
 - Add `ThemeSnapshot` to `LiveryCore`: one reader for the theme files Zap,
